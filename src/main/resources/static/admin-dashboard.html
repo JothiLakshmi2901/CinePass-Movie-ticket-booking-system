@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Terminal Dashboard - CinePass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#080c14] text-slate-200 flex h-screen overflow-hidden">
+
+<aside class="w-60 bg-slate-950 border-r border-slate-800 p-5 flex flex-col justify-between hidden md:flex">
+    <div class="space-y-6">
+        <div class="text-sm font-black text-indigo-400 tracking-widest uppercase">Admin Panel</div>
+        <nav class="flex flex-col gap-1 text-xs font-bold">
+            <a href="admin-dashboard.html" class="bg-indigo-600 text-white px-4 py-2.5 rounded-xl">Terminal Overview</a>
+            <a href="movies.html" class="text-slate-400 text-[14px] hover:bg-slate-900 hover:text-white px-4 py-2.5 rounded-xl transition">Manage Movies</a>
+            <a href="theatres.html" class="text-slate-400 text-[14px] hover:bg-slate-900 hover:text-white px-4 py-2.5 rounded-xl transition">Manage Theaters</a>
+            <a href="shows.html" class="text-slate-400 text-[14px] hover:bg-slate-900 hover:text-white px-4 py-2.5 rounded-xl transition">Schedule Shows</a>
+            <a href="bookings.html" class="text-slate-400 text-[14px] hover:bg-slate-900 hover:text-white px-4 py-2.5 rounded-xl transition">Active Bookings</a>
+        </nav>
+    </div>
+    <a href="index.html" class="text-[12px] text-rose-400 hover:underline font-bold uppercase tracking-wider">← Exit</a>
+</aside>
+
+<main class="flex-1 overflow-y-auto p-8">
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Revenue</span>
+            <span id="dashboardRevenue" class="text-2xl font-black font-mono text-indigo-400 block mt-1">₹0.00</span>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Movies in Database</span>
+            <span id="dashboardMoviesCount" class="text-2xl font-black text-purple-400 block mt-1">0 Units</span>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Operational Theater Structs</span>
+            <span id="dashboardTheatresCount" class="text-2xl font-black text-cyan-400 block mt-1">0 Units</span>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

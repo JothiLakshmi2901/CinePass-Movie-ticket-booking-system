@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePass - Choose Seats & Show</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+<header class="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-black text-indigo-600 tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-clapperboard"></i> CINEPASS
+        </a>
+        <nav class="flex items-center gap-6 text-sm font-bold text-slate-600">
+            <a href="index.html" class="hover:text-indigo-600 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <span class="text-slate-300">|</span>
+            <span class="text-xs text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-100">
+                <i class="fa-solid fa-ticket mr-1"></i> Seat Selection Arena
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full flex flex-col items-center">
+
+    <section class="w-full text-center mb-1">
+    </section>
+
+    <div class="w-full bg-white border border-slate-100 rounded-3xl p-8 shadow-sm flex flex-col items-center mb-6">
+
+        <div class="w-2/3 mx-auto h-1.5 bg-gradient-to-r from-indigo-300 via-indigo-600 to-indigo-300 rounded-full shadow-[0_4px_20px_rgba(79,70,229,0.3)] mb-2"></div>
+        <p class="text-center text-[10px] text-slate-400 font-extrabold tracking-widest uppercase mb-12">SCREEN DIRECTION</p>
+
+        <div id="dynamic-seat-matrix" class="flex flex-col gap-3 w-fit select-none mb-10">
+        </div>
+
+        <div class="flex justify-center gap-6 border-t border-slate-50 pt-6 w-full text-xs font-bold text-slate-500">
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 bg-white border-2 border-slate-300 rounded-lg"></div> Available
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 bg-slate-300 rounded-lg"></div> Reserved
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 bg-indigo-600 rounded-lg"></div> Selected
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full bg-white border border-slate-100 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="text-center sm:text-left">
+            <span class="text-[10px] text-slate-400 block uppercase font-extrabold tracking-wider mb-0.5">Allocated Coordinate Slots</span>
+            <span id="seatSelectionDisplay" class="text-base font-black text-slate-800">No Seats Chosen</span>
+        </div>
+        <div class="text-center sm:text-right">
+            <span class="text-[10px] text-slate-400 block uppercase font-extrabold tracking-wider mb-0.5">Aggregated Fare Valuation</span>
+            <span id="priceSelectionDisplay" class="text-2xl font-mono font-black text-indigo-600">₹0.00</span>
+        </div>
+        <button onclick="submitBookingTransaction()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm px-10 py-3.5 rounded-2xl shadow-lg shadow-indigo-600/20 transition transform hover:-translate-y-0.5 active:translate-y-0 duration-150">
+            Buy Now
+        </button>
+    </div>
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs font-medium text-slate-400 w-full border-t border-slate-100 mt-6">
+    &copy; 2026 CinePass Movie Ticket Booking Terminal Systems Matrix Network.
+</footer>
+
+<script>
+    if(localStorage.getItem("userLoggedIn") !== "true"){
+        alert("Please Login First");
+        window.location.href = "user-login.html";
+    }
+</script>
+<script src="js/booking.js"></script>
+</body>
+</html>
